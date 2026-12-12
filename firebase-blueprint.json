@@ -1,0 +1,248 @@
+{
+  "entities": {
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Editable corporate website configuration, branding, about content, leadership, achievements, and contact metadata.",
+      "type": "object",
+      "properties": {
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "tagline": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "welcomeTitle": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "welcomeSubtitle": { "type": "string", "minLength": 2, "maxLength": 600 },
+        "introHeading": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "introBody": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "aboutBackground": { "type": "string", "minLength": 10, "maxLength": 3000 },
+        "mission": { "type": "string", "minLength": 10, "maxLength": 1200 },
+        "vision": { "type": "string", "minLength": 10, "maxLength": 1200 },
+        "goals": { "type": "array", "description": "Strategic corporate objectives (max 10)" },
+        "coreValues": { "type": "array", "description": "Core organisational values (max 10)" },
+        "achievements": { "type": "array", "description": "Key company milestones and achievements (max 10)" },
+        "whyChooseUs": { "type": "array", "description": "Key differentiators (max 8)" },
+        "teamMembers": { "type": "array", "description": "Executive leadership roster (max 12)" },
+        "address": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "phonePrimary": { "type": "string", "minLength": 5, "maxLength": 40 },
+        "phoneSecondary": { "type": "string", "maxLength": 40 },
+        "officialEmail": { "type": "string", "format": "email", "maxLength": 120 },
+        "whatsappNumber": { "type": "string", "maxLength": 30 },
+        "officeHours": { "type": "string", "maxLength": 120 },
+        "mapLat": { "type": "number" },
+        "mapLng": { "type": "number" },
+        "linkedinUrl": { "type": "string", "maxLength": 250 },
+        "twitterUrl": { "type": "string", "maxLength": 250 },
+        "facebookUrl": { "type": "string", "maxLength": 250 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "companyName",
+        "tagline",
+        "welcomeTitle",
+        "welcomeSubtitle",
+        "introHeading",
+        "introBody",
+        "aboutBackground",
+        "mission",
+        "vision",
+        "address",
+        "phonePrimary",
+        "officialEmail",
+        "updatedAt"
+      ]
+    },
+    "Service": {
+      "title": "Service",
+      "description": "Corporate service offering displayed on Home, Services, and Enquiry/Quote selectors.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "summary": { "type": "string", "minLength": 10, "maxLength": 400 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 3000 },
+        "deliverables": { "type": "array", "description": "Bounded list of deliverables (max 10)" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "featured": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "category",
+        "summary",
+        "description",
+        "featured",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Verified client testimonial displayed on the Home page.",
+      "type": "object",
+      "properties": {
+        "clientName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "role": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "organization": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "quote": { "type": "string", "minLength": 10, "maxLength": 800 },
+        "outcomeMetric": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientName", "role", "organization", "quote", "createdAt"]
+    },
+    "CustomerProfile": {
+      "title": "CustomerProfile",
+      "description": "Registered customer account profile (PII protected).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 150 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "companyName": { "type": "string", "maxLength": 150 },
+        "country": { "type": "string", "maxLength": 80 },
+        "role": { "type": "string", "enum": ["customer", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Customer enquiry record with unique reference number, attachment metadata, and status workflow.",
+      "type": "object",
+      "properties": {
+        "referenceNumber": { "type": "string", "minLength": 6, "maxLength": 32, "pattern": "^ENQ-[0-9]{4}-[A-Z0-9]{6}$" },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "companyName": { "type": "string", "maxLength": 150 },
+        "email": { "type": "string", "format": "email", "maxLength": 150 },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 40 },
+        "country": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "subject": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "serviceRequired": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "budget": { "type": "string", "maxLength": 80 },
+        "message": { "type": "string", "minLength": 10, "maxLength": 4000 },
+        "attachmentName": { "type": "string", "maxLength": 255 },
+        "attachmentUrl": { "type": "string", "maxLength": 500 },
+        "attachmentSize": { "type": "number" },
+        "status": { "type": "string", "enum": ["New", "Under Review", "In Progress", "Responded", "Completed", "Rejected"] },
+        "adminResponse": { "type": "string", "maxLength": 4000 },
+        "respondedBy": { "type": "string", "maxLength": 150 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "referenceNumber",
+        "fullName",
+        "email",
+        "phone",
+        "country",
+        "subject",
+        "serviceRequired",
+        "message",
+        "status",
+        "adminResponse",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Quotation": {
+      "title": "Quotation",
+      "description": "Customer quotation request and official administrative pricing response.",
+      "type": "object",
+      "properties": {
+        "referenceNumber": { "type": "string", "minLength": 6, "maxLength": 32, "pattern": "^QUO-[0-9]{4}-[A-Z0-9]{6}$" },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 150 },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 40 },
+        "serviceRequired": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "quantity": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "budget": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "projectDescription": { "type": "string", "minLength": 10, "maxLength": 4000 },
+        "additionalRequirements": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["New", "Under Review", "Quoted", "Approved", "Declined"] },
+        "quotedAmount": { "type": "string", "maxLength": 100 },
+        "adminNotes": { "type": "string", "maxLength": 3000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "referenceNumber",
+        "customerName",
+        "email",
+        "phone",
+        "serviceRequired",
+        "quantity",
+        "budget",
+        "projectDescription",
+        "status",
+        "quotedAmount",
+        "adminNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Direct contact form submission from the Contact Us page.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 150 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 3000 },
+        "status": { "type": "string", "enum": ["Unread", "Read", "Replied"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "email", "subject", "message", "status", "createdAt", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator registry document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 150 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedAt"]
+    }
+  },
+  "firestore": {
+    "/siteSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Public corporate content & settings editable by administrators."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/Service" },
+      "description": "Organisational service catalog."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/Testimonial" },
+      "description": "Client testimonials."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authoritative admin user records."
+    },
+    "/customers/{userId}": {
+      "schema": { "$ref": "#/entities/CustomerProfile" },
+      "description": "Registered customer profiles isolated by owner UID and admin."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/Enquiry" },
+      "description": "Customer enquiries with reference tracking and admin responses."
+    },
+    "/quotations/{quotationId}": {
+      "schema": { "$ref": "#/entities/Quotation" },
+      "description": "Customer quotation requests and official responses."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Direct Contact Us form messages."
+    }
+  }
+}

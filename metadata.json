@@ -1,0 +1,6 @@
+{
+  "name": "Meridian Group Holdings",
+  "description": "Corporate business organisation platform featuring service capabilities, customer enquiry and quotation management, client portal, and administrator console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
